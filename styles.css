@@ -1,0 +1,218 @@
+:root{
+  --ink:#16202a;
+  --ink-soft:#4a5a68;
+  --river:#13454f;
+  --river-deep:#0c2d35;
+  --sand:#f4ece0;
+  --sand-deep:#e6d8c3;
+  --gold:#a8762a;
+  --rule:#d9cab3;
+  --page:#fbf7f1;
+  --max:46rem;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--page);
+  color:var(--ink);
+  font-family:"Noto Sans Devanagari",system-ui,sans-serif;
+  font-weight:300;
+  font-size:1.0625rem;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #1d5a66 0%, var(--river) 45%, var(--river-deep) 100%);
+  color:#f6efe4;
+  text-align:center;
+  padding:5.5rem 1.25rem 4.5rem;
+  overflow:hidden;
+}
+.hero-inner{position:relative;z-index:2;max-width:var(--max);margin:0 auto}
+.scrim{
+  position:absolute;inset:auto 0 -1px 0;height:120px;z-index:1;
+  background:linear-gradient(to bottom,rgba(251,247,241,0),var(--page));
+}
+.mark{
+  border-radius:50%;
+  border:2px solid rgba(246,239,228,.5);
+  object-fit:cover;
+  margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:"Tiro Devanagari Hindi",serif;
+  font-size:clamp(3rem,11vw,5.25rem);
+  line-height:1.15;
+  margin:0;
+  letter-spacing:.01em;
+}
+.sub{
+  font-family:"Tiro Devanagari Hindi",serif;
+  font-size:clamp(1.1rem,3.4vw,1.5rem);
+  margin:.85rem 0 0;
+  color:#e3d4b8;
+}
+.translit{
+  margin:.6rem 0 0;
+  font-size:.8rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(246,239,228,.6);
+}
+
+/* ---------- nav ---------- */
+.toc{
+  position:sticky;top:0;z-index:10;
+  display:flex;gap:.25rem;
+  justify-content:center;flex-wrap:wrap;
+  padding:.7rem 1rem;
+  background:rgba(251,247,241,.93);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.toc a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  font-size:.9rem;
+  padding:.3rem .7rem;
+  border-radius:999px;
+}
+.toc a:hover{color:var(--river);background:var(--sand)}
+
+/* ---------- layout ---------- */
+main{max-width:var(--max);margin:0 auto;padding:1rem 1.25rem 2rem}
+
+section{padding:3.25rem 0;border-bottom:1px solid var(--rule)}
+section:last-child{border-bottom:0}
+
+h2{
+  font-family:"Tiro Devanagari Hindi",serif;
+  font-size:clamp(1.65rem,5vw,2.25rem);
+  font-weight:400;
+  line-height:1.35;
+  margin:0 0 1.5rem;
+  color:var(--river-deep);
+}
+h2::after{
+  content:"";
+  display:block;
+  width:2.5rem;height:2px;
+  background:var(--gold);
+  margin-top:.7rem;
+  opacity:.75;
+}
+
+p{margin:0 0 1.15rem}
+.lead{font-size:1.2rem;line-height:1.85;color:var(--river-deep)}
+
+/* ---------- citations ---------- */
+.cite{
+  display:inline-block;
+  font-size:.66em;
+  line-height:1;
+  vertical-align:super;
+  margin-left:.15em;
+  padding:.18em .42em;
+  border-radius:4px;
+  background:var(--sand-deep);
+  color:var(--river);
+  text-decoration:none;
+  font-weight:600;
+}
+.cite:hover{background:var(--gold);color:#fff}
+
+/* ---------- note ---------- */
+.note{
+  background:var(--sand);
+  border-left:3px solid var(--gold);
+  padding:1.1rem 1.25rem;
+  margin:1.75rem 0 0;
+  font-size:.96rem;
+  line-height:1.8;
+  color:var(--ink-soft);
+}
+.note strong{color:var(--river-deep);font-weight:600}
+
+/* ---------- diagram ---------- */
+.diagram{margin:2rem 0;padding:0}
+.diagram svg{width:100%;height:auto;display:block}
+.river{fill:none;stroke:var(--river);stroke-width:5;stroke-linecap:round;opacity:.78}
+.river.main{stroke-width:9;opacity:1}
+.river.minor{stroke-width:3;opacity:.55}
+.dot{fill:var(--gold)}
+.lbl{
+  font-family:"Noto Sans Devanagari",sans-serif;
+  font-size:15px;fill:var(--river-deep);
+}
+.lbl.minor-lbl{font-size:12px;fill:var(--ink-soft)}
+figcaption{
+  font-size:.85rem;
+  color:var(--ink-soft);
+  text-align:center;
+  margin-top:.6rem;
+}
+
+/* ---------- species ---------- */
+.species{list-style:none;padding:0;margin:1.5rem 0}
+.species li{
+  padding:.75rem 0;
+  border-bottom:1px dashed var(--rule);
+  font-size:.95rem;
+  color:var(--ink-soft);
+}
+.species li:last-child{border-bottom:0}
+.species span{
+  display:block;
+  font-family:"Tiro Devanagari Hindi",serif;
+  font-size:1.15rem;
+  color:var(--river-deep);
+}
+
+/* ---------- sources ---------- */
+.sources{padding-left:1.35rem;margin:0}
+.sources li{margin-bottom:1.35rem;font-size:.95rem;line-height:1.8}
+.sources li::marker{color:var(--gold);font-weight:600}
+.sources a{color:var(--river);text-decoration-color:var(--rule);text-underline-offset:3px}
+.sources a:hover{color:var(--gold)}
+.sources em{color:var(--ink-soft);font-size:.9em}
+:target{background:var(--sand);border-radius:4px}
+
+.fineprint{font-size:.85rem;color:var(--ink-soft);line-height:1.75}
+.fineprint a{color:var(--river)}
+
+/* ---------- footer ---------- */
+footer{
+  background:var(--river-deep);
+  color:rgba(246,239,228,.72);
+  text-align:center;
+  padding:3rem 1.25rem;
+}
+footer .brand{
+  font-family:"Tiro Devanagari Hindi",serif;
+  font-size:1.35rem;
+  color:#e3d4b8;
+  margin:0 0 .6rem;
+}
+footer .fineprint{
+  color:rgba(246,239,228,.55);
+  max-width:34rem;
+  margin:0 auto;
+}
+
+@media (max-width:480px){
+  body{font-size:1rem}
+  .hero{padding:4rem 1.1rem 3.5rem}
+  section{padding:2.5rem 0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
