@@ -1,60 +1,81 @@
-# पचनदा · Pachnada region site
+# पचनदा · Pachnada region page
 
-A small, static, source-cited page about the Pachnada (Panchnad) confluence in
-Uttar Pradesh: the five rivers, the Kartik Purnima fair, the wildlife of the
-Chambal valley, and the dialect boundary the site sits on.
+A single static page about the Pachnada region: the confluence of five rivers on the
+Jalaun / Etawah / Auraiya border in Uttar Pradesh.
 
-## Why it is built this way
+Plain HTML and CSS, one small inline script for the theme toggle. No framework,
+no build step, no dependencies.
 
-Plain HTML and CSS. No framework, no build step, no JavaScript. It is three
-files plus an image, so it can be hosted anywhere static and will still work
-unchanged in ten years.
+```
+index.html      the page
+styles.css      the design system, tokens inherited from Pachnada Poetry
+assets/         brand logo
+.nojekyll       so GitHub Pages serves the files as-is
+```
 
 ## Editorial rule
 
-Every factual claim on the page carries a numbered citation to a named source,
-and the source list says exactly which claim each source supports. Where a
-source is weak, the page says so in the text rather than hiding it:
+Every factual claim on the page carries a numbered citation to a source listed in
+स्रोत. Where a source is weak, the page says so out loud rather than hiding it:
 
-- The English Wikipedia article on Pachnada is flagged as needing more
-  citations (since September 2014) and carries a single reference. The page
-  states this openly.
-- The 5,400 sq km figure for the National Chambal Sanctuary is uncited in its
-  own article, and the page marks it as an estimate.
-- Braj and Bundeli speaker counts come from the 2011 census, which conflates
-  some speakers with Hindi. The page carries that caveat.
+- The Pachnada Wikipedia article has been tagged "needs additional citations"
+  since September 2014 and carries a single reference.
+- The sanctuary's 5,400 sq km area is uncited in its own article, so the page
+  marks it an estimate.
+- The 2011 census speaker counts for Braj and Bundeli are flagged, because both
+  articles warn that speakers are often counted as Hindi.
 
-Claims that could not be verified against a primary source were dropped rather
-than softened. Two were removed during writing for exactly this reason: the
-district coverage of Kanauji, and an Etawah mother-tongue percentage.
+Two claims were dropped during research because they could not be verified
+against a source actually read: Kanauji's district coverage, and an Etawah
+mother-tongue percentage. Nothing replaced them. A gap is better than a guess.
 
-## Files
+## Design
 
-```
-index.html        the page
-styles.css        all styling
-assets/logo.jpeg  brand mark
-.nojekyll         tells GitHub Pages to serve the files as-is
-```
+Direction comes from `pachnada-poetry/DESIGN.md`. The palette, type and rhythm are
+inherited, not invented here: laid paper `#f7f1e4`, iron-gall ink `#211a12`,
+madder `#8e2420`, aged gold, hairline tan. The masthead and footer stay dark in
+both themes on purpose, reading as the spine of a printed anthology.
+
+Design read: a regional essay for Hindi readers, in Pachnada Poetry's
+printed-anthology language. Dials **ENERGY 2 / RHYTHM 3 / MOTION 1**.
+
+Identity motif: the critical-edition margin. Every section carries a Devanagari
+numeral in a left margin column, the way a printed Hindi edition numbers its parts.
+
+Section composition follows what each section actually contains, rather than one
+template repeated seven times:
+
+| § | content | composition |
+|---|---|---|
+| १ | the opening | essay, lead set in the display face |
+| २ | the five rivers | a numbered ribbon of names, diagram reclaiming the margin |
+| ३ | seasons | a two-part split, because the content is a contrast |
+| ४ | the fair | a dated record, because the content is dates |
+| ५ | wildlife | a species register with status in the right column |
+| ६ | the dialect boundary | two sides facing across a rule |
+| ७ | sources | bibliography, hanging indent |
+
+One accent only: madder. Gold is confined to the masthead so the body has a
+single accent rather than two competing ones.
+
+No drop cap: a floated `::first-letter` clips the shirorekha in Devanagari, so the
+opening is marked by typeface and scale instead.
+
+## Accessibility
+
+Measured, not assumed. Every text pair meets WCAG AA in both themes: body 15.28:1
+light and 14.29:1 dark, madder headings 7.70:1 and 6.00:1, muted 5.22:1 and
+6.74:1. Gold (3.36:1) and the aged-gold accent (2.01:1) fail on paper and are
+therefore restricted to rules, borders and list markers, never text.
+
+Skip link first in tab order, visible focus ring on every control, 44px tap
+targets, `scroll-margin-top` so an anchored heading never lands under the sticky
+contents bar, and `prefers-reduced-motion` honoured.
 
 ## Local preview
 
-```bash
+```sh
 python3 -m http.server 8777
-# http://127.0.0.1:8777/
 ```
 
-## Deploying
-
-Static hosting, no configuration needed.
-
-**GitHub Pages:** push to a repo, then Settings > Pages > Source: deploy from
-branch, `main` / root.
-
-**Vercel:** import the repo, framework preset "Other", no build command,
-output directory `.`
-
-## Sources
-
-Listed in full, with per-claim attribution, in the page's own स्रोत section.
-Wikipedia text is CC BY-SA 4.0.
+Then open <http://127.0.0.1:8777/>.

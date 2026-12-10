@@ -1,40 +1,67 @@
-/* Pachnada region site.
-   Palette, type and rhythm are lifted from the Pachnada Poetry design system
-   (pachnada-poetry/src/app/globals.css + DESIGN.md), not invented here.
-   Colours are named for physical things: a printed Hindi anthology.
-   Contrast: every text pair measured >= 4.5:1. --accent (2.01:1 on paper) and
-   --gold (3.36:1) are DECORATIVE ONLY: rules, borders, markers. Never body text. */
+/* ===========================================================================
+   पचनदा  ·  region page
+   ---------------------------------------------------------------------------
+   DIRECTION: pachnada-poetry/DESIGN.md (laid paper, iron-gall ink, madder).
+   DESIGN READ: single-page regional essay for Hindi readers, in Pachnada
+   Poetry's printed-anthology language. Dial ENERGY 2 / RHYTHM 3 / MOTION 1.
+
+   WHY, one line each (R-31):
+   - Palette: PP brand tokens, unchanged. Not chosen here, inherited.
+   - Accent: madder alone in the body; gold is confined to the masthead so the
+     page has exactly one accent rather than two competing ones.
+   - Margin column + Devanagari numeral: the identity motif, a printed Hindi
+     critical edition numbering its parts. Repeated in every section.
+   - Measure 34rem: ~70 Devanagari characters, the readable line for this script.
+   - Tiro Devanagari Hindi for display and the lead: PP's display face. No drop
+     cap, because a floated ::first-letter clips the shirorekha in Devanagari.
+   - Section compositions vary by content (RHYTHM 3): essay, figure-led,
+     seasonal split, dated record, species register, facing boundary,
+     bibliography. Uniform rhythm was the defect in the previous version.
+   - Motion: hover and focus only (MOTION 1). This is a reading page.
+   =========================================================================== */
 
 :root{
   --background:#f7f1e4;     /* laid paper */
   --foreground:#211a12;     /* iron-gall ink */
-  --primary:#8e2420;        /* madder, the sarus red */
-  --primary-light:#ab4d3a;
+  --primary:#8e2420;        /* madder, the sarus red: the page's one accent */
   --secondary:#9c7a52;
-  --accent:#c6a877;         /* aged gold, softened */
+  --accent:#c6a877;         /* aged gold, masthead only */
   --gold:#a97b2e;
   --card-bg:#fffdf7;
   --card-border:#e3d6bd;    /* hairline tan */
   --section-bg:#f1e9d8;
   --muted:#6e6353;
 
-  /* The chrome is dark in BOTH themes on purpose: it is the printed-anthology
-     spine, not a surface that flips. These do not invert. */
+  /* Chrome is dark in BOTH themes on purpose (DESIGN.md): the anthology spine. */
   --masthead:#211a12;
   --masthead-deep:#17130f;
-  --masthead-fg:#f3ead8;    /* paper on ink, 14.39:1 */
-  --masthead-dim:#c6a877;   /* aged gold, 8.16:1 on deep */
+  --masthead-fg:#f3ead8;
+  --masthead-dim:#c6a877;
   --masthead-line:#3a2e22;
 
-  --max:46rem;
+  --measure:34rem;
+  --margin-col:4rem;
+  --gutter:2.5rem;
+}
+
+html[data-theme="dark"]{
+  --background:#17130f;
+  --foreground:#ece1cf;
+  --primary:#d9776f;        /* madder lifted so it survives on the dark ground */
+  --secondary:#a0785a;
+  --accent:#c0996a;
+  --gold:#d4a04a;
+  --card-bg:#211b15;
+  --card-border:#3a2e22;
+  --section-bg:#1d1813;
+  --muted:#a89a8a;
 }
 
 @media (prefers-color-scheme:dark){
-  :root{
+  html:not([data-theme="light"]){
     --background:#17130f;
     --foreground:#ece1cf;
-    --primary:#d9776f;      /* madder lifted so it survives on dark */
-    --primary-light:#c98f6e;
+    --primary:#d9776f;
     --secondary:#a0785a;
     --accent:#c0996a;
     --gold:#d4a04a;
@@ -46,7 +73,6 @@
 }
 
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -54,190 +80,322 @@ body{
   background:var(--background);
   color:var(--foreground);
   font-family:"Noto Serif Devanagari",Georgia,serif;
-  font-size:1.0625rem;      /* 17px, Rekhta-scale for Devanagari */
+  font-size:1.0625rem;
   line-height:1.75;
   -webkit-font-smoothing:antialiased;
-  /* faint laid-paper grain */
   background-image:radial-gradient(120% 70% at 50% -10%,rgba(0,0,0,.025),transparent 55%);
 }
 
-/* ---------- hero: the anthology spine ---------- */
+/* --- affordances, set once in the base layer (R-39) --- */
+a[href],button,summary,label[for],[role="button"]{cursor:pointer}
+button:disabled,[aria-disabled="true"]{cursor:not-allowed}
+:focus-visible{
+  outline:2px solid var(--primary);
+  outline-offset:3px;
+  border-radius:2px;
+}
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:50;
+  background:var(--primary);color:#fffdf7;
+  padding:.7rem 1.1rem;text-decoration:none;
+}
+.skip:focus{left:0}
+
+/* ---------- masthead ---------- */
 .hero{
-  position:relative;
   background:linear-gradient(170deg,var(--masthead) 0%,var(--masthead-deep) 100%);
   color:var(--masthead-fg);
   text-align:center;
-  padding:5.5rem 1.25rem 4.5rem;
-  overflow:hidden;
+  padding:5rem 1.25rem 4rem;
   border-bottom:1px solid var(--masthead-line);
 }
-.hero-inner{position:relative;z-index:2;max-width:var(--max);margin:0 auto}
-.scrim{
-  position:absolute;inset:auto 0 -1px 0;height:110px;z-index:1;
-  background:linear-gradient(to bottom,transparent,rgba(23,19,15,.55));
-}
+.hero-inner{max-width:38rem;margin:0 auto}
 .mark{
   border-radius:50%;
   border:2px solid var(--masthead-dim);
   object-fit:cover;
-  margin-bottom:1.5rem;
+  margin-bottom:1.4rem;
 }
 .hero h1{
   font-family:"Tiro Devanagari Hindi",Georgia,serif;
   font-weight:400;
-  font-size:clamp(3rem,11vw,5.25rem);
+  font-size:clamp(2.9rem,10vw,4.75rem);
   line-height:1.15;
   margin:0;
-  letter-spacing:.005em;
 }
 .sub{
   font-family:"Tiro Devanagari Hindi",Georgia,serif;
-  font-size:clamp(1.1rem,3.4vw,1.5rem);
-  margin:.85rem 0 0;
+  font-size:clamp(1.05rem,3.2vw,1.4rem);
+  margin:.8rem 0 0;
   color:var(--masthead-dim);
 }
 .translit{
-  margin:.75rem 0 0;
-  font-size:.78rem;
-  letter-spacing:.22em;
+  margin:.7rem 0 0;
+  font-size:.74rem;
+  letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--masthead-fg);
-  opacity:.72;
+  opacity:.7;
 }
 
-/* ---------- nav ---------- */
+/* ---------- contents bar ---------- */
 .toc{
   position:sticky;top:0;z-index:10;
-  display:flex;gap:.25rem;
-  justify-content:center;flex-wrap:wrap;
-  padding:.7rem 1rem;
-  background:color-mix(in srgb,var(--background) 94%,transparent);
-  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;gap:1.25rem;
+  flex-wrap:wrap;
+  padding:.55rem 1rem;
+  background:var(--background);
   border-bottom:1px solid var(--card-border);
 }
+.toc ul{
+  display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;
+  list-style:none;margin:0;padding:0;
+}
 .toc a{
+  display:inline-block;
   color:var(--muted);
   text-decoration:none;
   font-size:.9rem;
-  padding:.3rem .7rem;
-  border-radius:999px;
-  transition:color .2s,background .2s;
+  padding:.55rem .15rem;
+  border-bottom:1px solid transparent;
 }
-.toc a:hover,.toc a:focus-visible{color:var(--primary);background:var(--section-bg)}
+.toc a:hover{color:var(--primary);border-bottom-color:var(--primary)}
+.toc a:active{color:var(--foreground)}
 
-/* ---------- layout ---------- */
-main{max-width:var(--max);margin:0 auto;padding:1rem 1.25rem 2rem}
+/* Theme toggle. Square-ish, not a pill: pills are reserved for nothing here. */
+.tt{
+  font:inherit;
+  font-size:.82rem;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid var(--card-border);
+  border-radius:3px;
+  padding:.4rem .75rem;
+  min-height:44px;
+}
+.tt:hover{color:var(--primary);border-color:var(--primary)}
+.tt:active{background:var(--section-bg)}
 
-section{padding:3.25rem 0;border-bottom:1px solid var(--card-border)}
-section:last-child{border-bottom:0}
+/* ---------- the margin column: the identity motif ---------- */
+main{
+  max-width:calc(var(--margin-col) + var(--gutter) + var(--measure));
+  margin:0 auto;
+  padding:0 1.25rem;
+}
+
+.sec{
+  /* clears the 62px sticky contents bar so an anchored heading is never hidden */
+  scroll-margin-top:5rem;
+  display:grid;
+  grid-template-columns:var(--margin-col) minmax(0,1fr);
+  column-gap:var(--gutter);
+  padding:3.5rem 0;
+  border-bottom:1px solid var(--card-border);
+}
+.sec:last-child{border-bottom:0}
+
+.numeral{
+  font-family:"Tiro Devanagari Hindi",Georgia,serif;
+  font-size:2.4rem;
+  line-height:1;
+  color:var(--primary);
+  text-align:right;
+  margin:.1rem 0 0;
+  opacity:.85;
+}
+
+.sec-body{min-width:0}
 
 h2{
   font-family:"Tiro Devanagari Hindi",Georgia,serif;
-  font-size:clamp(1.65rem,5vw,2.25rem);
+  font-size:clamp(1.6rem,4.6vw,2.15rem);
   font-weight:400;
-  line-height:1.35;
-  margin:0 0 1.5rem;
-  letter-spacing:.005em;
-  color:var(--primary);     /* madder, 7.70:1 on paper */
-}
-h2::after{
-  content:"";
-  display:block;
-  width:2.5rem;height:2px;
-  background:var(--gold);
-  margin-top:.7rem;
-}
-
-p{margin:0 0 1.15rem}
-.lead{font-size:1.2rem;line-height:1.8;color:var(--foreground)}
-
-/* ---------- citations ---------- */
-.cite{
-  display:inline-block;
-  font-size:.66em;
-  line-height:1;
-  vertical-align:super;
-  margin-left:.15em;
-  padding:.18em .42em;
-  border-radius:4px;
-  background:var(--card-border);
-  color:var(--primary);     /* 6.03:1 */
-  text-decoration:none;
-  font-weight:600;
-  transition:background .2s,color .2s;
-}
-.cite:hover,.cite:focus-visible{background:var(--primary);color:var(--card-bg)}
-
-/* ---------- note ---------- */
-.note{
-  background:var(--section-bg);
-  border-left:3px solid var(--primary);
-  padding:1.1rem 1.25rem;
-  margin:1.75rem 0 0;
-  font-size:.96rem;
-  line-height:1.8;
+  line-height:1.3;
+  margin:0 0 1.4rem;
   color:var(--foreground);
 }
-.note strong{color:var(--primary);font-weight:600}
-
-/* ---------- diagram: ink line drawing, madder for the confluences ---------- */
-.diagram{margin:2rem 0;padding:0}
-.diagram svg{width:100%;height:auto;display:block}
-.river{
-  fill:none;
-  stroke:var(--foreground);
-  stroke-width:5;
-  stroke-linecap:round;
-  opacity:.55;
-}
-.river.main{stroke-width:9;opacity:.92}
-.river.minor{stroke-width:3;opacity:.38}
-.dot{fill:var(--primary)}
-.lbl{
-  font-family:"Noto Serif Devanagari",Georgia,serif;
-  font-size:15px;
-  fill:var(--foreground);
-}
-.lbl.minor-lbl{font-size:12px;fill:var(--muted)}
-figcaption{
-  font-size:.85rem;
-  color:var(--muted);
-  text-align:center;
-  margin-top:.6rem;
-}
-
-/* ---------- species ---------- */
-.species{list-style:none;padding:0;margin:1.5rem 0}
-.species li{
-  padding:.75rem 0;
-  border-bottom:1px dashed var(--card-border);
-  font-size:.95rem;
-  color:var(--muted);
-}
-.species li:last-child{border-bottom:0}
-.species span{
-  display:block;
+h3{
   font-family:"Tiro Devanagari Hindi",Georgia,serif;
-  font-size:1.15rem;
+  font-size:1.12rem;
+  font-weight:400;
+  margin:0 0 .45rem;
   color:var(--primary);
 }
+.sub-h{margin-top:2.25rem}
 
-/* ---------- sources ---------- */
-.sources{padding-left:1.35rem;margin:0}
-.sources li{margin-bottom:1.35rem;font-size:.95rem;line-height:1.8}
-.sources li::marker{color:var(--gold);font-weight:600}
-.sources a{
+p{margin:0 0 1.1rem}
+.lead{
+  font-family:"Tiro Devanagari Hindi",Georgia,serif;
+  font-size:1.35rem;
+  line-height:1.65;
+  margin-bottom:1.3rem;
+}
+
+/* ---------- citation marks: margin-reference numerals, not badges ---------- */
+.cite{
+  font-family:"Noto Serif Devanagari",Georgia,serif;
+  font-size:.7em;
+  vertical-align:super;
+  line-height:0;
+  margin-left:.12em;
+  padding:0 .12em;
   color:var(--primary);
-  text-decoration-color:var(--card-border);
+  text-decoration:none;
+  font-weight:600;
+}
+.cite:hover{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- source caveats (used twice, both are caveats) ---------- */
+.colophon{
+  border-left:2px solid var(--primary);
+  background:var(--section-bg);
+  padding:1rem 1.15rem .3rem;
+  margin:1.9rem 0 0;
+}
+.colophon h3{font-size:1rem;margin-bottom:.35rem}
+.colophon p{font-size:.95rem;line-height:1.75;margin-bottom:.8rem}
+
+/* ---------- 2. rivers: names as a ribbon, diagram reclaiming the margin ---------- */
+.rivers{
+  margin:1.6rem 0 1.4rem;
+  margin-left:calc(-1 * (var(--margin-col) + var(--gutter)));
+}
+.river-list{
+  counter-reset:river;
+  list-style:none;
+  display:flex;flex-wrap:wrap;
+  gap:.3rem 1.7rem;
+  margin:0 0 1.1rem;padding:0;
+  font-size:1.02rem;
+}
+.river-list li::before{
+  counter-increment:river;
+  content:counter(river,devanagari) "\00a0";
+  font-family:"Tiro Devanagari Hindi",Georgia,serif;
+  color:var(--primary);
+}
+.river-list .alt{color:var(--muted);font-size:.88em}
+
+.diagram{margin:0}
+.diagram svg{width:100%;height:auto;display:block}
+.river{fill:none;stroke:var(--foreground);stroke-width:5;stroke-linecap:round;opacity:.5}
+.river.main{stroke-width:9;opacity:.9}
+.river.minor{stroke-width:3;opacity:.34}
+.dot{fill:var(--primary)}
+.lbl{font-family:"Noto Serif Devanagari",Georgia,serif;font-size:17px;fill:var(--foreground)}
+.lbl.minor-lbl{font-size:14px;fill:var(--muted)}
+figcaption{
+  font-size:.85rem;color:var(--muted);
+  margin-top:.7rem;
+  padding-left:calc(var(--margin-col) + var(--gutter));
+}
+
+/* ---------- 3. seasonal split ---------- */
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.6rem;
+  margin:1.5rem 0 1.6rem;
+  padding:1.2rem 0;
+  border-top:1px solid var(--card-border);
+  border-bottom:1px solid var(--card-border);
+}
+.split p{margin:0;font-size:.98rem}
+
+/* ---------- 4. dated record ---------- */
+.record{
+  margin:1.6rem 0 .5rem;
+  padding:0;
+  display:grid;
+  gap:.1rem;
+}
+.record > div{
+  display:grid;
+  grid-template-columns:11rem minmax(0,1fr);
+  gap:1rem;
+  padding:.6rem 0;
+  border-bottom:1px dotted var(--card-border);
+}
+.record dt{
+  font-family:"Tiro Devanagari Hindi",Georgia,serif;
+  font-size:1.05rem;
+  color:var(--primary);
+}
+.record dd{margin:0;color:var(--foreground)}
+.record-src{font-size:.85rem;color:var(--muted);margin:.5rem 0 1.4rem}
+
+/* ---------- 5. species register ---------- */
+.species{list-style:none;padding:0;margin:1.6rem 0 0}
+.species li{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:baseline;
+  gap:.2rem 1rem;
+  padding:.8rem 0;
+  border-bottom:1px solid var(--card-border);
+}
+.sp-name{
+  font-family:"Tiro Devanagari Hindi",Georgia,serif;
+  font-size:1.18rem;
+}
+.sp-gloss{
+  grid-column:1;
+  font-size:.82rem;
+  color:var(--muted);
+  letter-spacing:.02em;
+}
+.sp-status{
+  grid-row:1 / span 2;grid-column:2;
+  font-size:.84rem;
+  color:var(--primary);
+  text-align:right;
+}
+.sp-status.sp-none{color:var(--muted);font-style:italic}
+
+.notif{list-style:none;padding:0;margin:.9rem 0 0;font-size:.95rem}
+.notif li{padding:.42rem 0;border-bottom:1px dotted var(--card-border)}
+.notif b{
+  font-family:"Tiro Devanagari Hindi",Georgia,serif;
+  font-weight:400;
+  color:var(--primary);
+  margin-right:.6rem;
+}
+
+/* ---------- 6. the boundary: two sides facing across a rule ---------- */
+.boundary{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin:1.6rem 0;
+}
+.boundary > div{padding:1.1rem 1.5rem}
+.boundary > div:first-child{
+  border-right:1px solid var(--primary);
+  padding-left:0;
+  text-align:right;
+}
+.boundary > div:last-child{padding-right:0}
+.boundary p{margin:0;font-size:.98rem}
+
+/* ---------- 7. bibliography ---------- */
+.sources{padding-left:1.5rem;margin:0}
+.sources li{scroll-margin-top:5.5rem;margin-bottom:1.25rem;font-size:.94rem;line-height:1.75}
+.sources li::marker{color:var(--primary)}
+.sources a{
+  color:var(--foreground);
+  text-decoration-color:var(--primary);
   text-underline-offset:3px;
 }
-.sources a:hover,.sources a:focus-visible{text-decoration-color:var(--primary)}
-.sources em{color:var(--muted);font-size:.9em;font-style:normal}
+.sources a:hover{color:var(--primary)}
+.sources em{color:var(--muted);font-size:.92em;font-style:normal}
+.sources li:target{
+  background:var(--section-bg);
+  box-shadow:-.6rem 0 0 var(--section-bg),.6rem 0 0 var(--section-bg);
+}
 
-:target{background:var(--section-bg);border-radius:4px}
-
-.fineprint{font-size:.85rem;color:var(--muted);line-height:1.75}
-.fineprint a{color:var(--primary)}
+.fineprint{font-size:.85rem;color:var(--muted);line-height:1.75;margin-top:1.4rem}
+.fineprint a{color:var(--foreground);text-decoration-color:var(--primary)}
+.fineprint a:hover{color:var(--primary)}
 
 /* ---------- footer ---------- */
 footer{
@@ -245,28 +403,71 @@ footer{
   color:var(--masthead-fg);
   text-align:center;
   padding:3rem 1.25rem;
+  margin-top:1rem;
   border-top:1px solid var(--masthead-line);
 }
 footer .brand{
   font-family:"Tiro Devanagari Hindi",Georgia,serif;
-  font-size:1.35rem;
+  font-size:1.3rem;
   color:var(--masthead-dim);
-  margin:0 0 .6rem;
+  margin:0 0 .5rem;
 }
 footer .fineprint{
-  color:var(--masthead-fg);
-  opacity:.78;
-  max-width:34rem;
-  margin:0 auto;
+  color:var(--masthead-fg);opacity:.75;
+  max-width:32rem;margin:0 auto;
 }
-footer .fineprint a{color:var(--masthead-dim)}
 
-@media (max-width:480px){
+/* ---------- narrow: the margin column folds into the text column ---------- */
+@media (max-width:720px){
+  /* The contents bar wrapped to 166px here and covered every heading an anchor
+     jumped to. One non-wrapping row that scrolls sideways instead, with a fade
+     on the right edge as the affordance that there is more to reach. */
+  .toc{flex-wrap:nowrap;gap:.6rem;padding:.3rem .9rem}
+  .toc ul{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    min-width:0;
+    gap:0 1.15rem;
+    -webkit-mask-image:linear-gradient(to right,#000 85%,transparent 100%);
+    mask-image:linear-gradient(to right,#000 85%,transparent 100%);
+  }
+  .toc ul::-webkit-scrollbar{display:none}
+  .toc li{flex:0 0 auto}
+  .tt{flex:0 0 auto}
+
+  .sec{scroll-margin-top:4.5rem}
+  .sources li{scroll-margin-top:5rem}
+
+  .sec{grid-template-columns:1fr;padding:2.75rem 0}
+  .numeral{
+    text-align:left;
+    font-size:1.5rem;
+    margin:0 0 .2rem;
+  }
+  .rivers{margin-left:0}
+  figcaption{padding-left:0}
+  .split,.boundary{grid-template-columns:1fr}
+  .split{gap:1.1rem}
+  .boundary > div{padding:1rem 0;text-align:left}
+  .boundary > div:first-child{
+    border-right:0;
+    border-bottom:1px solid var(--primary);
+    text-align:left;
+  }
+  .record > div{grid-template-columns:1fr;gap:.1rem}
+  .lead{font-size:1.2rem}
   body{font-size:1rem}
-  .hero{padding:4rem 1.1rem 3.5rem}
-  section{padding:2.5rem 0}
+}
+
+@media (max-width:420px){
+  .species li{grid-template-columns:1fr}
+  .sp-status{grid-row:auto;grid-column:1;text-align:left}
 }
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
 }
